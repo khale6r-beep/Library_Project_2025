@@ -1,0 +1,599 @@
+/* ==================== Reset بسيط ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================== الأساسيات ==================== */
+body {
+  font-family: "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  direction: rtl;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* ==================== التخطيط العام ==================== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==================== الشريط الجانبي ==================== */
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #1e272e, #111820);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.logo-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #2ecc71, #16a085);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  text-align: right;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 999px;
+  color: #bdc3c7;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(-2px);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: #7f8c8d;
+}
+
+/* ==================== المنطقة الرئيسية ==================== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* كونتينر عام للمحتوى */
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ==================== الهيدر ==================== */
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+header h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #2ecc71;
+  letter-spacing: 0.5px;
+}
+
+/* ==================== الأزرار ==================== */
+button {
+  font-family: inherit;
+}
+
+/* الزر الرئيسي (أضف كتاب) */
+.primary-btn {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(46, 204, 113, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4);
+  opacity: 0.96;
+}
+
+.primary-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+}
+
+/* أزرار الكارد (تعديل / حذف / عرض) */
+.card-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+.view-btn {
+  border: none;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.edit-btn {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(52, 152, 219, 0.35);
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(231, 76, 60, 0.35);
+}
+
+/* زر عرض الكتاب */
+.view-btn {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+}
+
+.view-btn:hover {
+  background-color: #d0d7dd;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(149, 165, 166, 0.35);
+}
+
+/* زر المفضلة (نجمة) */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f1c40f;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.fav-btn span {
+  font-size: 1.2rem;
+}
+
+.fav-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.fav-btn.active {
+  background: rgba(241, 196, 15, 0.9);
+  color: #2c3e50;
+}
+
+/* ==================== الصف العلوي: البحث + العداد ==================== */
+.main-content {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* شريط البحث */
+.search-container {
+  flex: 1;
+}
+
+#searchInput {
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  background-color: #fafafa;
+}
+
+#searchInput:focus {
+  border-color: #2ecc71;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
+  transform: translateY(-1px);
+}
+
+/* عداد الكتب */
+.book-counter {
+  font-size: 0.95rem;
+  color: #555;
+  background-color: #f8f8f8;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #eee;
+}
+
+/* ==================== التصنيفات (فلترة) ==================== */
+.categories {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background-color: #fafafa;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    transform 0.12s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  border-color: #2ecc71;
+}
+
+.chip.active {
+  background-color: #2ecc71;
+  border-color: #27ae60;
+  color: #fff;
+}
+
+/* ==================== قائمة الكتب ==================== */
+.book-list {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* الكارد تبع الكتاب */
+.book-item {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.book-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background-color: #f3f3f3;
+}
+
+.book-item h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.book-item p {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+  color: #666;
+}
+
+/* تأثير hover على الكارد */
+.book-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* أنيميشن للكتاب الجديد */
+.book-item.new-book {
+  animation: popCard 0.55s ease-out;
+}
+
+@keyframes popCard {
+  0% {
+    transform: scale(0.85) translateY(14px);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(46, 204, 113, 0);
+  }
+  60% {
+    transform: scale(1.05) translateY(-4px);
+    opacity: 1;
+    box-shadow: 0 14px 30px rgba(46, 204, 113, 0.45);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* رسالة "لا توجد كتب" */
+.book-list p {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+/* ==================== المودال (نافذة إضافة/تعديل كتاب) ==================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* محتوى المودال – Glassmorphism */
+.modal-content.glass {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 26px 22px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  animation: popIn 0.22s ease-out;
+}
+
+/* أنيميشن ظهور النافذة */
+@keyframes popIn {
+  from {
+    transform: translateY(12px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+/* زر الإغلاق (X) */
+.close {
+  position: absolute;
+  top: 8px;
+  left: 14px; /* لأننا RTL */
+  color: #888;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.close:hover {
+  color: #333;
+  transform: scale(1.06);
+}
+
+/* حقول النموذج داخل المودال */
+#addBookForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field span {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+#addBookForm input[type="text"] {
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  background-color: #fafafa;
+}
+
+#addBookForm input[type="text"]:focus {
+  border-color: #2ecc71;
+  box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.16);
+}
+
+/* حقل رفع الملف */
+.file-input {
+  position: relative;
+  border-radius: 10px;
+  background-color: #fafafa;
+  border: 1px dashed #ccc;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.file-input:hover {
+  border-color: #2ecc71;
+  background-color: #f5fff8;
+}
+
+.file-input input[type="file"] {
+  opacity: 0;
+  width: 100%;
+  height: 36px;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.file-input-label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* زر الإرسال في المودال */
+#submitBtn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  border: none;
+  padding: 9px 0;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(46, 204, 113, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+#submitBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(46, 204, 113, 0.4);
+  opacity: 0.97;
+}
+
+#submitBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+}
+
+/* ==================== استجابة للشاشات الصغيرة ==================== */
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.7rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-content.glass {
+    margin: 0 16px;
+    padding-inline: 18px;
+  }
+}
